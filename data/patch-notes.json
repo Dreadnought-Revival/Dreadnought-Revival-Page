@@ -1,6 +1,18 @@
 {
-  "generated_at": "2026-11-27T08:18:17.201Z",
+  "generated_at": "2026-11-29T20:45:08.965172+00:00",
   "notes": [
+    {
+      "date": "2026-11-29",
+      "sections": [
+        {
+          "title": "All game modes",
+          "bullets": [
+            "More matches can run at the same time, so queues no longer stall for minutes when the server is busy.",
+            "When every battle server is busy, the next free one goes to whoever has waited longest."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-11-26",
       "sections": [
