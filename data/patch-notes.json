@@ -1,6 +1,17 @@
 {
-  "generated_at": "2026-11-29T20:45:08.965172+00:00",
+  "generated_at": "2026-12-03T06:41:10.725787+00:00",
   "notes": [
+    {
+      "date": "2026-12-03",
+      "sections": [
+        {
+          "title": "Onslaught",
+          "bullets": [
+            "Assault ships now spawn one by one in the first ~40 seconds instead of stacked."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-11-29",
       "sections": [
