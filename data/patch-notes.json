@@ -1,6 +1,17 @@
 {
-  "generated_at": "2026-12-03T06:41:10.725787+00:00",
+  "generated_at": "2026-12-04T15:02:22.904865+00:00",
   "notes": [
+    {
+      "date": "2026-12-04",
+      "sections": [
+        {
+          "title": "All game modes",
+          "bullets": [
+            "In-match chat now shows quotes and < > as typed instead of codes like &apos; and &lt;."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-03",
       "sections": [
