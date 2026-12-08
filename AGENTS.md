@@ -44,8 +44,7 @@ assets/         the maintainer's asset library: dreadnought-logo_small/_highres.
                 game logo) is deliberately unused; og-image.png (social preview);
                 logo.svg / favicon.svg (older marks, unused). Ship art is fetched at
                 deploy time (see below) — assets/market-images/ is NOT in the repo
-data/           patch-notes.json (player-facing notes — see below), supporters.txt (Patreon
-                supporters, hand-edited), server-status.json (optional)
+data/           patch-notes.json (player-facing notes — see below), server-status.json (optional)
 scripts/        generate_rss.py (stdlib-only; builds the patch-notes RSS feed from
                 data/patch-notes.json at deploy time — feed.xml is generated,
                 never committed)
@@ -120,10 +119,8 @@ script — not the data file and not a committed feed.xml.
   tracker and must keep pointing at
   https://github.com/Dreadnought-Revival/Dreadnought-Revival-server/issues.
   Patch-notes batches themselves carry no "Known issues" section.
-- `data/supporters.txt` is the Patreon supporters list on the Support tab, edited by
-  hand by the maintainer: one name per line, `## Tier` starts a group, `//` lines are
-  comments. `app.js` escapes every name. Only list people who agreed to be named; never
-  add names yourself.
+- The Support tab links the maintainer's Patreon (https://www.patreon.com/cw/DARKACE39)
+  directly; the page has no supporters list anymore (`data/supporters.txt` was removed).
 - Server status is a static badge by default ("Public Test Server Live"). `app.js` upgrades it if
   `data/server-status.json` exists (`{"online": true, "players": 12, "updated_at": "..."}`);
   do not invent a live-status backend.
