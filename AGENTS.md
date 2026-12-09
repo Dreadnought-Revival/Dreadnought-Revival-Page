@@ -24,26 +24,22 @@ never ships to the site.
 ```
 index.html      one-page landing: two-row header (centred brand row, then the tab bar),
                 hero (one primary Download button, secondary links, four HUD step
-                cards), three overview banners (ship art + text), then tabbed panels behind
+                cards), three overview banners (text), then tabbed panels behind
                 an ARIA tablist in the header nav (Play / Status / Game Modes / Patch
-                Notes / Fleet / Roadmap / Contribute / Support), 31-ship gallery
-                grouped by class, footer
+                Notes / Fleet / Roadmap / Contribute / Support), 31-ship fleet list
+                grouped by class, footer with a Legal/IP note
 styles.css      dark HUD theme after the original game site's visual language: Teko
                 headings, cyan on dotted dark-teal panels, thin HUD lines and a tick
-                ruler, orange-red buttons with a corner mark (no original logo or
-                copy); IBM Plex Sans/Mono for text; reveal-on-scroll
+                ruler, orange-red buttons with a corner mark (pure CSS — no original
+                logo or copy); IBM Plex Sans/Mono for text; reveal-on-scroll
 app.js          ARIA tabs + hash routing (arrow-key support), burger nav, reveal,
-                server-status badge, patch-notes rendering (fetches data/),
-                gallery lightbox
+                server-status badge, patch-notes rendering (fetches data/)
 404.html        custom not-found page (same theme)
-assets/         the maintainer's asset library: dreadnought-logo_small/_highres.png
-                (Dreadnought Revival logo, header), dn_favicon.png + DNfavicon.png (favicon,
-                touch icon, compact header), dn_development-logo-beta.png (BETA badge),
-                button*.png / btn-submit-gray.png (button images, used as CSS border
-                images: orange primary, aqua secondary, grey); dreadnought.png (the plain
-                game logo) is deliberately unused; og-image.png (social preview);
-                logo.svg / favicon.svg (older marks, unused). Ship art is fetched at
-                deploy time (see below) — assets/market-images/ is NOT in the repo
+assets/         original SVG marks only: logo.svg (header mark), favicon.svg (icon +
+                touch), og-image.svg (social preview). No game-derived images are
+                committed — see the IP policy below
+LICENSE         MIT for the site code, with a scope note that game names/assets
+                are not covered
 data/           patch-notes.json (player-facing notes — see below), server-status.json (optional)
 scripts/        generate_rss.py (stdlib-only; builds the patch-notes RSS feed from
                 data/patch-notes.json at deploy time — feed.xml is generated,
@@ -60,16 +56,19 @@ footer links; the ids from before the November 2026 reorganisation (`#briefing`,
 the default tab. With JavaScript disabled, a `<noscript>` style block shows every
 panel stacked, so all content stays reachable.
 
-### Ship art (deploy-time fetch)
+### IP / asset policy (no game-derived assets)
 
-The hero, the overview banners and the fleet gallery use the game's own ship images. They are binary game
-data (cannot round-trip through text-only tooling and must not be committed by hand),
-so `deploy-pages.yml` fetches a pinned list of 31 images from the old
-`darkace1998/Dreadnought-Revival-project` repo (pinned commit SHA) into
-`assets/market-images/` during every Pages build, after stripping `workflow/` and
-before validation. The fetch uses `--fail` and `test -s`, so a broken upstream fails
-the Deploy Pages run on purpose. To change the image set: update the gallery
-(`index.html`), the fetch list (`deploy-pages.yml`) and the raw-URL source together.
+The site must never ship game-derived images (extracted ship art, the original
+logo, ripped favicons or button PNGs) — publicly serving them is copyright
+redistribution and contradicts the site's own "no game assets distributed"
+copy. Since 2026-12 the hero, banners and Fleet tab are text/CSS only, all
+brand marks are the original `assets/*.svg`, buttons are pure CSS, and
+`deploy-pages.yml` no longer fetches `assets/market-images/` from the old
+project repo at deploy time (that repo still hosts the extracted images
+publicly — purge that path there too if you can). When asking the community
+for the original game's numbers, request the values as text, not screenshots
+or videos (public issues/Discord would publish copyrighted images). Keep the
+footer Legal/IP note and the LICENSE scope note.
 
 ### Patch-notes RSS feed (deploy-time generation)
 
@@ -204,3 +203,4 @@ How to work on it:
 - After merging changes to `workflow/`, redeploy the `revival-ops` deployment
   (Mistral Studio, or ask the Vibe agent), keeping the `github_token` → `GITHUB_TOKEN`
   secret binding, so the running worker picks them up.
+

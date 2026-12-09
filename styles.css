@@ -149,12 +149,6 @@ h2 em{font-style:normal;color:var(--amber);text-shadow:0 0 24px rgba(255,77,26,.
   animation:gridrift 24s linear infinite;
 }
 @keyframes gridrift{to{background-position:52px 52px}}
-.hero-ship{
-  position:absolute;left:50%;bottom:6%;transform:translateX(-50%);
-  width:min(880px,110vw);opacity:.5;pointer-events:none;
-  mask-image:linear-gradient(180deg,transparent,#000 30%,#000 75%,transparent);
-  filter:drop-shadow(0 0 60px rgba(255,77,26,.25));
-}
 .status-badge{
   display:inline-flex;align-items:center;gap:10px;
   font-family:var(--font-mono);font-size:13px;letter-spacing:0.1em;text-transform:uppercase;
@@ -282,32 +276,15 @@ h2 em{font-style:normal;color:var(--amber);text-shadow:0 0 24px rgba(255,77,26,.
 .gallery-group::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(63,216,232,.5),transparent)}
 .gallery-group .cnt{color:var(--muted);letter-spacing:0.06em;text-transform:none}
 .ship-card{
-  cursor:pointer;padding:0;overflow:hidden;position:relative;
-  transition:border-color .25s,box-shadow .25s,transform .25s;
+  padding:0;overflow:hidden;position:relative;
+  transition:border-color .25s,box-shadow .25s;
 }
-.ship-card:hover{border-color:var(--line-bright);box-shadow:0 0 30px rgba(63,216,232,.18);transform:translateY(-4px)}
-.ship-card img{width:100%;display:block;aspect-ratio:512/320;object-fit:cover;background:radial-gradient(ellipse at 50% 60%,#1a2030,#0d1017)}
-.ship-card .meta{padding:14px 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.ship-card:hover{border-color:var(--line-bright);box-shadow:0 0 30px rgba(63,216,232,.18)}
+.ship-card .meta{padding:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .ship-card .name{font-family:var(--font-body);font-weight:700;font-size:13px;letter-spacing:0.06em;text-transform:uppercase}
 .ship-card .cls{font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--cyan)}
 .ship-card .cls.dread{color:var(--amber)}
 .gallery-note{margin-top:22px;font-family:var(--font-mono);font-size:13px;color:var(--muted);letter-spacing:0.06em}
-
-/* lightbox */
-.lightbox{
-  position:fixed;inset:0;z-index:150;display:none;place-items:center;
-  background:rgba(5,6,8,.9);backdrop-filter:blur(10px);padding:24px;
-}
-.lightbox.open{display:grid}
-.lightbox figure{max-width:min(960px,94vw);text-align:center}
-.lightbox img{max-width:100%;max-height:74vh;border:1px solid var(--line-bright);box-shadow:0 0 60px rgba(255,77,26,.25)}
-.lightbox figcaption{margin-top:16px;font-family:var(--font-body);font-weight:700;font-size:15.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text)}
-.lightbox figcaption span{display:block;font-family:var(--font-mono);font-size:12px;color:var(--cyan);letter-spacing:0.1em;margin-top:6px}
-.lightbox .close{
-  position:absolute;top:22px;right:26px;background:none;cursor:pointer;
-  font-family:var(--font-mono);font-size:15px;color:var(--amber);letter-spacing:0.1em;
-  border:1px solid var(--line-bright);padding:10px 16px;
-}
 
 /* ---------- patch notes ---------- */
 .patch-notes{display:flex;flex-direction:column;gap:26px}
@@ -637,7 +614,6 @@ footer{border-top:1px solid var(--hud-line);background:linear-gradient(180deg,#0
   radial-gradient(ellipse 70% 50% at 50% 0%,rgba(63,216,232,.10),transparent 65%),
   linear-gradient(180deg,#050a0c 0%,#000 100%)}
 .hero-bg{mask-image:linear-gradient(180deg,#000 70%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent)}
-.hero-ship{opacity:.35;filter:drop-shadow(0 0 60px rgba(63,216,232,.18))}
 .status-badge{margin-bottom:26px}
 .hero h1{
   font-family:var(--font-head);font-weight:600;font-size:clamp(58px,10vw,132px);line-height:.88;
@@ -667,11 +643,10 @@ footer{border-top:1px solid var(--hud-line);background:linear-gradient(180deg,#0
 /* ---------- overview banners ---------- */
 .overview{max-width:1240px;margin:0 auto;padding:30px 24px 10px;display:flex;flex-direction:column;gap:64px}
 .banner{
-  position:relative;display:grid;grid-template-columns:1.15fr 1fr;min-height:360px;
+  position:relative;display:grid;grid-template-columns:1fr;min-height:0;
   border-top:1px solid var(--hud-line);border-bottom:1px solid var(--hud-line);
   background:radial-gradient(ellipse 70% 80% at 30% 50%,rgba(63,216,232,.07),transparent 70%),#03080a;
 }
-.banner.art-right{grid-template-columns:1fr 1.15fr}
 .banner.glow-blue{background:radial-gradient(ellipse 60% 90% at 75% 60%,rgba(70,140,220,.20),transparent 70%),#03080a}
 .banner.glow-red{background:radial-gradient(ellipse 55% 85% at 28% 50%,rgba(255,90,60,.20),transparent 70%),#03080a}
 .banner::before,.banner::after{content:"";position:absolute;width:120px;height:1px;background:var(--cyan);opacity:.6}
@@ -682,16 +657,6 @@ footer{border-top:1px solid var(--hud-line);background:linear-gradient(180deg,#0
 .banner-text p{font-style:italic;color:#d9e3e7;font-size:17px;line-height:1.6;max-width:480px}
 .banner-link{margin-top:20px;align-self:flex-start;font-family:var(--font-head);font-size:22px;letter-spacing:.03em;text-transform:uppercase;color:var(--amber);text-decoration:none;padding-top:3px}
 .banner-link:hover{color:#fff}
-.banner-art{position:relative;min-height:300px}
-.banner-art img{position:absolute;height:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.75))}
-.trio .s1{width:62%;left:-3%;top:-10%}
-.trio .s2{width:60%;left:16%;top:22%}
-.trio .s3{width:66%;left:30%;top:50%}
-.five .s1{width:62%;left:20%;top:18%;z-index:2}
-.five .s2{width:38%;left:2%;top:-6%}
-.five .s3{width:40%;right:0;top:-4%}
-.five .s4{width:36%;left:0;bottom:-4%}
-.five .s5{width:38%;right:2%;bottom:-6%}
 
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
@@ -705,9 +670,6 @@ footer{border-top:1px solid var(--hud-line);background:linear-gradient(180deg,#0
 }
 @media (max-width:760px){
   .hero-steps li:nth-child(n+3){border-top:1px solid rgba(110,215,225,.2)}
-  .banner,.banner.art-right{grid-template-columns:1fr}
-  .banner.art-right .banner-art{order:-1}
-  .banner-art{min-height:220px}
   .banner-text{padding:30px 24px}
   .overview{gap:40px}
   .btn-xl{padding:16px 34px 11px}
@@ -723,48 +685,38 @@ footer{border-top:1px solid var(--hud-line);background:linear-gradient(180deg,#0
 .nav .brand{grid-column:1}
 .nav-links{grid-column:2}
 .nav-actions{grid-column:3}
-/* ship renders may hang over the banner edges vertically, never sideways */
+/* keep glows from causing horizontal scroll */
 .overview,.hero{overflow-x:clip}
 /* scrolled header on wide screens: logo only (the name is in the brand row above) */
 @media (min-width:1101px){ header.scrolled .nav .brand span{display:none} }
 @media (min-width:1101px) and (max-width:1220px){ .nav-links button.tab{padding:12px 7px 8px} .nav-cta{padding:11px 18px 8px} }
 
 /* =====================================================================
-   Uploaded asset library (2026-11-06): the Dreadnought Revival logo,
-   the "D" icon, the BETA badge and the button images.
+   Brand marks: original SVG art only (assets/logo.svg, assets/favicon.svg).
+   IP policy (2026-12): no game-derived images anywhere on the site —
+   no ship art, no ripped logo/favicon/button PNGs; buttons are the
+   pure-CSS clip-path styles defined above.
    ===================================================================== */
-/* header: the Revival logo centred, BETA badge on the right */
+/* header: the Revival mark + wordmark centred, BETA badge on the right */
 .brand-row{height:86px}
-.brand-big img{display:block;height:63px;width:auto;filter:drop-shadow(0 0 18px rgba(95,243,255,.15))}
-.beta-badge{position:absolute;right:28px;top:50%;transform:translateY(-50%);height:55px;width:auto}
-.hero-beta{display:none;height:64px;width:auto;margin:0 auto 16px}
+.beta-badge{
+  position:absolute;right:28px;top:50%;transform:translateY(-50%);
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;color:var(--amber);
+  border:1px solid var(--line-bright);padding:8px 14px;background:rgba(255,77,26,.07);
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+}
+.hero-beta{
+  display:none;width:max-content;margin:0 auto 16px;
+  font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;color:var(--amber);
+  border:1px solid var(--line-bright);padding:8px 16px;background:rgba(255,77,26,.07);
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+}
 
-/* compact bar: the "D" icon; the wordmark only where the bar has room */
+/* compact bar: the mark; the wordmark only where the bar has room */
 .nav .brand img{width:auto;height:36px;filter:none}
 .nav .brand .brand-mark{border:1px solid var(--hud-line)}
-.nav .brand .brand-word{display:none;height:34px}
-
-/* buttons: the uploaded button images as a border image, so the cut
-   top-right corner and the long bottom-left slant keep their angle at
-   any width (slices measured from the 550x141 PNGs: 46px corner cut,
-   68px slant) */
-.btn,.nav-cta{
-  clip-path:polygon(0 0,calc(100% - .7em) 0,100% 33%,100% 100%,1em 100%,0 52%);
-  border-style:solid;border-color:transparent;border-width:0;
-}
-.btn-primary,.btn-ghost,.btn-dim,.nav-cta{
-  clip-path:none;background:none;box-shadow:none;color:#fff;
-  border-image-source:url("assets/button.png");
-  border-image-slice:0 50 0 70 fill;
-  border-image-width:0 .72em 0 1em;
-  border-image-repeat:stretch;
-  transition:filter .2s,transform .2s;
-}
-.btn-primary:hover,.nav-cta:hover{border-image-source:url("assets/button-hover.png");box-shadow:none;filter:drop-shadow(0 0 14px rgba(242,51,4,.45))}
-.btn-ghost{border-image-source:url("assets/button-aqua.png");color:#fff}
-.btn-ghost:hover{border-image-source:url("assets/button-aqua-hover.png");box-shadow:none;filter:drop-shadow(0 0 14px rgba(22,133,131,.5))}
-.btn-dim{border-image-source:url("assets/btn-submit-gray.png");color:#e4e8f0}
-.btn-ghost::after,.btn-dim::after{border-bottom-color:rgba(255,255,255,.85)}
+.nav .brand .brand-word{display:none;font-family:var(--font-head);font-weight:700;font-size:24px;line-height:1;letter-spacing:.06em;color:#fff;padding-top:4px}
+.nav .brand .brand-word em{font-style:normal;color:var(--cyan-hd)}
 .btn-discord:hover,.btn-patreon:hover{box-shadow:none;filter:brightness(1.12)}
 
 /* ---------- play panel: SteamOS / Steam Deck guide ---------- */
@@ -781,3 +733,4 @@ footer{border-top:1px solid var(--hud-line);background:linear-gradient(180deg,#0
   .nav .brand .brand-mark{display:block}
   .nav .brand .brand-word{display:none}
 }
+
