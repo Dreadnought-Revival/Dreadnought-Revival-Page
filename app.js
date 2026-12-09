@@ -1,6 +1,6 @@
 /* Dreadnought Revival — HUD landing page script.
  * Sections: header/nav behaviour, ARIA tabs + hash routing, reveal,
- * status badge, patch-notes renderer, ship gallery lightbox. */
+ * status badge, patch-notes renderer. */
 (function () {
   'use strict';
 
@@ -231,56 +231,9 @@
       });
   }
 
-  /* ---------- gallery lightbox ---------- */
-
-  var lightbox = $('#lightbox');
-
-  function openLightbox(card) {
-    if (!lightbox) return;
-    var img = $('#lightbox-img');
-    var name = $('#lightbox-name');
-    var cls = $('#lightbox-cls');
-    if (!img || !name || !cls) return;
-    var srcImg = card.querySelector('img');
-    img.src = srcImg ? srcImg.getAttribute('src') : '';
-    img.alt = srcImg ? srcImg.alt : '';
-    name.textContent = card.getAttribute('data-name') || '';
-    cls.textContent = card.getAttribute('data-cls') || '';
-    lightbox.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    var closeBtn = $('#lightbox-close');
-    if (closeBtn) closeBtn.focus();
-  }
-
-  function closeLightbox() {
-    if (!lightbox) return;
-    lightbox.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  $all('.ship-card').forEach(function (card) {
-    card.addEventListener('click', function () { openLightbox(card); });
-    card.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openLightbox(card);
-      }
-    });
-  });
-
-  if (lightbox) {
-    lightbox.addEventListener('click', function (e) {
-      if (e.target === lightbox) closeLightbox();
-    });
-    var closeBtn = $('#lightbox-close');
-    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
-    });
-  }
-
   /* ---------- boot ---------- */
 
   loadStatus();
   loadPatchNotes();
 })();
+

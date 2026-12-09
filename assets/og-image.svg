@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Dreadnought Revival — community private server">
+  <defs>
+    <pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse">
+      <path d="M52 0H0v52" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glowAmber" cx="50%" cy="100%" r="70%">
+      <stop offset="0%" stop-color="rgba(255,77,26,.22)"/>
+      <stop offset="60%" stop-color="rgba(255,77,26,0)"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="50%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="rgba(63,216,232,.16)"/>
+      <stop offset="65%" stop-color="rgba(63,216,232,0)"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#050a0c"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glowAmber)"/>
+  <rect width="1200" height="630" fill="url(#glowCyan)"/>
+
+  <!-- original mark, scaled up -->
+  <g transform="translate(96,171) scale(6.25)">
+    <rect width="64" height="64" rx="14" fill="#0d1424" stroke="rgba(110,215,225,.4)"/>
+    <path d="M32 6 L44 26 L40 26 L40 44 L24 44 L24 26 L20 26 Z" fill="#4cc3ff"/>
+    <path d="M32 12 L39 26 L25 26 Z" fill="#ff9d3c"/>
+    <rect x="29" y="44" width="6" height="8" rx="2" fill="#8fa1c0"/>
+    <circle cx="32" cy="52" r="2.5" fill="#4cc3ff"/>
+  </g>
+
+  <text x="560" y="300" font-family="'Arial Narrow','Helvetica Neue',Arial,sans-serif" font-weight="700" font-size="86" letter-spacing="6" fill="#f3f6f8">DREADNOUGHT</text>
+  <text x="560" y="392" font-family="'Arial Narrow','Helvetica Neue',Arial,sans-serif" font-weight="700" font-size="86" letter-spacing="6" fill="#5ff3ff">REVIVAL</text>
+  <text x="562" y="448" font-family="'Courier New',monospace" font-size="24" letter-spacing="4" fill="#a6b0c3">THE FLEET FLIES AGAIN — COMMUNITY PRIVATE SERVER</text>
+
+  <rect x="560" y="486" width="330" height="6" fill="#ff4d1a"/>
+</svg>

@@ -24,26 +24,6 @@ jobs:
       - name: Keep the published site free of non-site files
         run: rm -rf workflow
 
-      - name: Fetch ship art
-        run: |
-          set -eu
-          mkdir -p assets/market-images
-          SHA=fa3dc2c8c608b7cff79011b013843b74473efd71
-          BASE="https://raw.githubusercontent.com/darkace1998/Dreadnought-Revival-project/$SHA/data/market-images"
-          for img in UI_DreadnoughtM_Morningstar UI_DreadnoughtL_Leviathan UI_DreadnoughtH_Trident \
-                     UI_DreadnoughtL_Dragon UI_DreadnoughtL_MadKing UI_DreadnoughtM_Zilant \
-                     UI_AssaultH_Huscarl UI_AssaultH_Marzanna UI_AssaultL_Daggertooth UI_AssaultL_Fenrir \
-                     UI_AssaultM_Autumn UI_AssaultM_Hammerhead UI_AssaultM_Troy \
-                     UI_ScoutH_Demeter UI_ScoutL_Hermes UI_ScoutL_Viper UI_ScoutM_Outis UI_ScoutM_Phoenix \
-                     UI_SniperH_Kore UI_SniperH_Tunmen UI_SniperL_Hasta UI_SniperL_Silesia \
-                     UI_SniperM_Artemis UI_SniperM_Junker \
-                     UI_SupportH_Indrik UI_SupportH_Kali UI_SupportL_Hactar UI_SupportL_Marauder \
-                     UI_SupportL_Strix UI_SupportM_Akkoro UI_SupportM_Nereid; do
-            curl --fail --silent --show-error --location -o "assets/market-images/$img.png" "$BASE/$img.png"
-            test -s "assets/market-images/$img.png"
-          done
-          echo "Ship art fetched"
-
       - name: Generate patch-notes RSS feed
         run: |
           set -eu
@@ -58,7 +38,6 @@ jobs:
           test -f styles.css
           test -f app.js
           test -f 404.html
-          test -s assets/market-images/UI_DreadnoughtM_Morningstar.png
           test -s feed.xml
           python3 -m json.tool data/patch-notes.json > /dev/null
           echo "Site files OK"
@@ -99,3 +78,4 @@ jobs:
           else
             gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$TITLE" -f body="The [${{ github.workflow }} run]($RUN_URL) failed. Auto-opened for tracking; the Vibe daily ops run will pick it up."
           fi
+
