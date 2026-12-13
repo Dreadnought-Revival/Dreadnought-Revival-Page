@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T10:46:03.823474+00:00",
+  "generated_at": "2026-12-13T22:00:05.515316+00:00",
   "notes": [
     {
       "date": "2026-12-13",
@@ -8,6 +8,18 @@
           "title": "Hangar",
           "bullets": [
             "**Brutus** (Oberon Tier V destroyer) now includes its own forecastle, bridge, hull and stern parts for customization."
+          ]
+        },
+        {
+          "title": "All game modes",
+          "bullets": [
+            "Queueing with multiple game modes selected no longer fails with \"invalid game type\"; you now join the ticked mode with waiting players."
+          ]
+        },
+        {
+          "title": "General",
+          "bullets": [
+            "Ships no longer spawn with default modules instead of your fitted loadout."
           ]
         }
       ]
