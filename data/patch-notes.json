@@ -5,15 +5,28 @@
       "date": "2026-12-13",
       "sections": [
         {
+          "title": "All game modes",
+          "bullets": [
+            "Queueing with multiple game modes selected no longer fails with \"invalid game type\"; you now join the ticked mode with waiting players.",
+            "A squad joining a running Team Deathmatch, Turbo TDM or Onslaught match can no longer make it lopsided; late joiners fill the side with fewer players."
+          ]
+        },
+        {
+          "title": "Launcher",
+          "bullets": [
+            "New \"Game language\" setting picks the game's language (English, Deutsch, Français, Español, Polski, Русский, 简体中文) or stays automatic."
+          ]
+        },
+        {
           "title": "Hangar",
           "bullets": [
             "**Brutus** (Oberon Tier V destroyer) now includes its own forecastle, bridge, hull and stern parts for customization."
           ]
         },
         {
-          "title": "All game modes",
+          "title": "Social",
           "bullets": [
-            "Queueing with multiple game modes selected no longer fails with \"invalid game type\"; you now join the ticked mode with waiting players."
+            "Chat messages with <, > or & (like \"<3\") now show correctly in every chat box."
           ]
         },
         {
