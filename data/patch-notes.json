@@ -1,6 +1,17 @@
 {
-  "generated_at": "2026-12-13T22:00:05.515316+00:00",
+  "generated_at": "2026-12-14T12:02:31.256564+00:00",
   "notes": [
+    {
+      "date": "2026-12-14",
+      "sections": [
+        {
+          "title": "General",
+          "bullets": [
+            "Queueing is now closed with a message when the server is about to update."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-13",
       "sections": [
