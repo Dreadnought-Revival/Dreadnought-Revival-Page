@@ -5,8 +5,12 @@ requires-python = ">=3.12,<3.15"
 dependencies = [
     "utils",
     "env",
-    "mistralai>=3.6.0",
-    "mistralai-workflows[mistralai]>=3.17.1",
+    # Stay on workflows SDK v3 until the code migrates: v4 removed
+    # workflow_display_name / workflow_description from @workflow.define
+    # (2026-12-14: Workflow CI broke on a fresh unpinned install pulling v4,
+    # error: define() got an unexpected keyword argument 'workflow_display_name').
+    "mistralai>=3.6.0,<4",
+    "mistralai-workflows[mistralai]>=3.17.1,<4",
     "pydantic>=2.14.1",
     "structlog>=25.5.0",
 ]
