@@ -61,9 +61,13 @@ _INTERNAL_BLOCK = "none (internal)"
 # "Admin panel: ..." observation; the model rightly published nothing for
 # them, and the coverage gate failed the run demanding the named section).
 # Such lines are dropped before the model, like a "none (internal)" commit.
+# 2026-12-13: "General: none for players (the balancing test mode ...)" opens
+# a context line too — it did not match, the coverage gate demanded a General
+# section, the run failed and two real player-facing bullets were lost.
 _NO_CHANGE_RE = re.compile(
     r"^no\s+(?:player[-\s]facing\s+|visible\s+)?changes?\b"
-    r"|^nothing\s+(?:changed?\s+)?for\s+players\b",
+    r"|^nothing\s+(?:changed?\s+)?for\s+players\b"
+    r"|^none\s+for\s+players\b",
     re.IGNORECASE,
 )
 OPERATOR_PREFIXES = ("admin panel", "internal")
