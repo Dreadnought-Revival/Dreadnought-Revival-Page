@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T12:02:31.256564+00:00",
+  "generated_at": "2026-12-14T18:17:30.568668+00:00",
   "notes": [
     {
       "date": "2026-12-14",
@@ -8,6 +8,14 @@
           "title": "General",
           "bullets": [
             "Queueing is now closed with a message when the server is about to update."
+          ]
+        },
+        {
+          "title": "All game modes",
+          "bullets": [
+            "Bot teams are balanced again (at most 2 ships of a class per bot team).",
+            "Bots counter a team that stacks one class and change their tactics against it.",
+            "Bots fly real players' loadouts, officer briefings and ship skins."
           ]
         }
       ]
