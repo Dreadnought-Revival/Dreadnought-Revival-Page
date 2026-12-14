@@ -129,6 +129,17 @@ class TestPatchNotesBlock:
         )
         assert nf.patch_note_lines(msg) == []
 
+    def test_none_for_players_line_is_dropped(self):
+        # 2026-12-13's failed run (09:51 UTC): "General: none for players (...)" was not
+        # recognized as context, the coverage gate demanded a General section,
+        # and the whole batch (with two real player-facing bullets) was lost
+        msg = (
+            "apply mode\n\n"
+            "Patch notes:\n"
+            "- General: none for players (the balancing test mode for test accounts works now)\n"
+        )
+        assert nf.patch_note_lines(msg) == []
+
     def test_no_change_words_mid_sentence_are_kept(self):
         # only a line that OPENS with "no change" declares context; a real
         # change that merely contains the words mid-sentence stays

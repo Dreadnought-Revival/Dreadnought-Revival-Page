@@ -15,6 +15,13 @@ dependencies = [
 
 [tool.uv]
 package = false
+# Reproducible resolution: only consider packages released before the last
+# known-green Workflow CI (2026-11-18). This workspace commits no uv.lock, so a
+# fresh `uv sync` otherwise floats to the newest releases, which broke test
+# collection in Dec 2026 (SDK v4 removing @workflow.define kwargs, then
+# opentelemetry-sdk moving LoggingHandler). Bump this date deliberately when
+# upgrading dependencies.
+exclude-newer = "2026-11-19T00:00:00Z"
 # Dependency-confusion hardening. Do not use `unsafe-best-match`, which uv's docs flag as exposing
 # "the risk of dependency confusion attacks": it merges candidates across indexes and takes
 # the best version, so a public upload of an unclaimed private name outranks the real release.
