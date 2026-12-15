@@ -1,6 +1,18 @@
 {
-  "generated_at": "2026-12-14T18:17:30.568668+00:00",
+  "generated_at": "2026-12-15T10:33:50.126433+00:00",
   "notes": [
+    {
+      "date": "2026-12-15",
+      "sections": [
+        {
+          "title": "All game modes",
+          "bullets": [
+            "A squad that queues for multiple game modes can now queue again after a match.",
+            "Bots now use the modules from the player loadouts they fly."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-14",
       "sections": [
