@@ -34,7 +34,7 @@ IP policy: the site ships **no game-derived assets** — no extracted ship art, 
 ripped logo/favicon/button images. Only original artwork is committed
 (`assets/*.svg`); buttons are pure CSS. "Dreadnought" and game content are used
 nominatively, no game files are distributed, and the footer has a Legal/IP note
-with a takedown contact. The site's own code is MIT-licensed (`LICENSE`).
+with a takedown contact. Dreadnought imagery © Rocketry Games, Inc. Used with permission. All rights reserved. The site's own code is MIT-licensed (`LICENSE`).
 
 ## Local preview
 
