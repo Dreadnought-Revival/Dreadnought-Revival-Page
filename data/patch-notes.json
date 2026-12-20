@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-15T10:33:50.126433+00:00",
+  "generated_at": "2026-12-20T21:31:29.565549+00:00",
   "notes": [
+    {
+      "date": "2026-12-20",
+      "sections": [
+        {
+          "title": "All game modes",
+          "bullets": [
+            "Match rewards now follow the original game's final rules (score-based credits, tier bonus on XP, fleet free XP bonus).",
+            "Hero ships now turn all their match XP into free XP.",
+            "Bots now use all their modules, even when switching behavior.",
+            "Bots now finish off damaged ships together."
+          ]
+        },
+        {
+          "title": "Tech tree",
+          "bullets": [
+            "Research costs and prices adjusted to the new match rewards."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-15",
       "sections": [
