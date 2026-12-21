@@ -1,6 +1,19 @@
 {
-  "generated_at": "2026-12-20T21:31:29.565549+00:00",
+  "generated_at": "2026-12-21T11:22:07.605666+00:00",
   "notes": [
+    {
+      "date": "2026-12-21",
+      "sections": [
+        {
+          "title": "All game modes",
+          "bullets": [
+            "Converting all ship XP to free XP works again.",
+            "The end-of-match screen shows the free XP earned from the fleet bonus.",
+            "More bots answer quick comms like Attack Target, Regroup and Need Backup."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-20",
       "sections": [
