@@ -1,6 +1,34 @@
 {
-  "generated_at": "2026-12-21T11:22:07.605666+00:00",
+  "generated_at": "2026-12-22T16:13:12.578428+00:00",
   "notes": [
+    {
+      "date": "2026-12-22",
+      "sections": [
+        {
+          "title": "Conquest",
+          "bullets": [
+            "You now earn **POINT SECURED** for capturing a point and **TERRITORY HELD** for holding territory, with their XP, credits and ribbons.",
+            "Earn **POINT DEFENDED** for kills near a point your team owns.",
+            "The end-of-match stats page shows points captured, defence kills, territory claimed and territory cleared."
+          ]
+        },
+        {
+          "title": "All game modes",
+          "bullets": [
+            "Missiles lose their lock when you are fully cloaked.",
+            "Bots no longer switch to another ship type's behaviour.",
+            "When no bot answers a command, bots are asked to attack the target or follow you instead."
+          ]
+        },
+        {
+          "title": "Social",
+          "bullets": [
+            "Squad mates and friends now show their rank in the hangar.",
+            "Ranks in Custom Game lobbies are no longer one too high."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-21",
       "sections": [
