@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T16:13:12.578428+00:00",
+  "generated_at": "2026-12-22T18:45:52.927273+00:00",
   "notes": [
     {
       "date": "2026-12-22",
@@ -17,7 +17,11 @@
           "bullets": [
             "Missiles lose their lock when you are fully cloaked.",
             "Bots no longer switch to another ship type's behaviour.",
-            "When no bot answers a command, bots are asked to attack the target or follow you instead."
+            "When no bot answers a command, bots are asked to attack the target or follow you instead.",
+            "Contracts count the same kills as the scoreboard, including ships you did most of the damage to.",
+            "MVP now goes to the player who earned the most XP during the match.",
+            "The **Cut the Lifeline** ribbon can be earned by destroying a player who just healed a teammate.",
+            "PvP matches are now 8v8 with room for 16 players."
           ]
         },
         {
@@ -25,6 +29,34 @@
           "bullets": [
             "Squad mates and friends now show their rank in the hangar.",
             "Ranks in Custom Game lobbies are no longer one too high."
+          ]
+        },
+        {
+          "title": "Team Elimination",
+          "bullets": [
+            "Every round now starts with full teams, and bots get fresh ships between rounds.",
+            "The match clock no longer ends the third round early, and readying up between rounds works.",
+            "The Finisher, Bold, Ace and Man Of The Day ribbons can now be earned."
+          ]
+        },
+        {
+          "title": "Onslaught",
+          "bullets": [
+            "Destroying fighters, assault ships and command ships now scores as it should."
+          ]
+        },
+        {
+          "title": "Havoc",
+          "bullets": [
+            "Waves now bring in their reinforcements, and enemy modifiers take effect.",
+            "Kills and pickups add to your score, and rewards grow with the wave you reach."
+          ]
+        },
+        {
+          "title": "Turbo TDM",
+          "bullets": [
+            "Faster module cooldowns, faster projectiles and the **Turbo** icon on the HUD are now active. The fire rate buff stays.",
+            "**Site 23** joins the map rotation, and bots play at normal strength."
           ]
         }
       ]
