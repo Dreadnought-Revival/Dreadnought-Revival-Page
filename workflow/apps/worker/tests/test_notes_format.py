@@ -559,3 +559,15 @@ def test_pr_body_lists_commits():
     assert "revival-patch-notes" in body
     # the body must tell the reviewer what happens to the PR
     assert "squash-merges this PR automatically" in body
+
+
+def test_build_repair_prompt_feeds_the_rejection_back():
+    error = ValueError(
+        "patch-notes batch dropped commit block content (missing section(s) named "
+        "by commit block lines: General); refusing to publish incomplete notes"
+    )
+    prompt = nf.build_repair_prompt(error)
+    assert "missing section(s) named by commit block lines: General" in prompt
+    assert "NOT published" in prompt
+    assert '"sections"' in prompt
+    assert "repair" in prompt.casefold()

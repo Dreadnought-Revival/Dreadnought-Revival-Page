@@ -18,9 +18,12 @@ are dropped the same way, so a push that changes nothing for players completes
 with "no player-facing changes" instead of failing the coverage gate; commits
 without a block (pre-convention) fall back to their subject, which the model
 phrases for players. The generation activity validates its own batch before
-returning — JSON shape and coverage of every block line's named section — so a
-retry regenerates the batch and, once retries are exhausted, the execution is
-marked failed instead of publishing incomplete notes. The PR is then
+returning — JSON shape and coverage of every block line's named section — and
+feeds a rejected draft back to the model together with the validator's error,
+so a retry repairs the batch instead of repeating the same drop (2026-12-23's
+run failed all three identical retries and a whole push's notes were lost);
+once retries are exhausted, the execution is marked failed instead of
+publishing incomplete notes. The PR is then
 squash-merged automatically once its CI is green and its branch deleted; if CI
 fails or stays pending the PR is left open for the daily ops run — nothing is
 force-merged.
@@ -38,7 +41,7 @@ import pydantic
 
 import mistralai.workflows as workflows
 from mistralai.workflows import Depends, workflow
-from mistralai.workflows.plugins.mistralai import ChatCompletionResponse, get_mistral_client
+from mistralai.workflows.plugins.mistralai import get_mistral_client
 
 from worker.workflows import notes_format
 
@@ -54,6 +57,14 @@ MODEL = "mistral-medium-latest"
 # sits above it so the deadline is always the activity's own decision.
 CI_WAIT_SECONDS = 15 * 60
 CI_POLL_SECONDS = 15.0
+
+# Repair attempts inside one activity execution: a draft the coverage gate
+# rejects is fed back to the model with the validator's error as the repair
+# instruction, so the next call fixes the batch instead of repeating the same
+# drop (2026-12-23: three identical retries all dropped the same two "General:"
+# lines and the run failed, losing the whole push's notes). The activity's own
+# retry_policy_max_attempts stays as the backstop on top of this.
+REPAIR_ATTEMPTS = 3
 
 
 def _github_token() -> str:
@@ -109,38 +120,72 @@ async def generate_note_batch(
 ) -> str:
     """Turn the commits' patch-notes block lines (plus fallback subjects) into one
     player-facing batch; returns the model's JSON."""
-    response: ChatCompletionResponse = await client.chat.complete_async(
-        model=MODEL,
-        messages=[
-            {
-                "role": "system",
-                "content": (
-                    "You are the patch-notes writer for Dreadnought Revival. "
-                    "You answer with strict JSON only, never markdown."
-                ),
-            },
-            {
-                "role": "user",
-                "content": notes_format.build_prompt(date, notes_lines, subjects),
-            },
-        ],
-        temperature=0.2,
+    return await complete_batch_with_repair(
+        client.chat.complete_async,
+        date=date,
+        notes_lines=notes_lines,
+        subjects=subjects,
     )
-    content = response.choices[0].message.content
-    if isinstance(content, list):  # content chunks: join defensively
-        content = "".join(str(part) for part in content)
-    if not content or not content.strip():
-        raise RuntimeError("empty completion from patch-notes model")
-    # Validate inside the activity, before returning: a raise here retries the
-    # whole activity, which re-runs the model call, so a batch that dropped a
-    # "Patch notes:" line gets regenerated instead of published (PR #25 showed
-    # a silent skip is otherwise easy to miss). parse_llm_batch raises on
-    # malformed JSON, validate_block_coverage on a batch missing a section a
-    # block line names. Once retries are exhausted the failure propagates and
-    # the execution is marked failed: incomplete notes never reach the site.
-    sections = notes_format.parse_llm_batch(content)
-    notes_format.validate_block_coverage(sections, notes_lines)
-    return content
+
+
+async def complete_batch_with_repair(
+    complete: Any,
+    date: str,
+    notes_lines: list[str],
+    subjects: list[str],
+    attempts: int = REPAIR_ATTEMPTS,
+) -> str:
+    """Call the model and validate each draft, feeding rejections back as repair turns.
+
+    Validation must stay inside the activity, before returning: a raise here
+    retries the whole activity, which re-runs the model call, so a batch that
+    dropped a "Patch notes:" line is regenerated instead of published (PR #25
+    showed a silent skip is otherwise easy to miss). But an activity retry
+    re-sends the identical prompt, so a model that dropped a line once can drop
+    it again — 2026-12-23's run failed all three retries on the same two
+    "General:" lines and the whole push's notes were lost. So each rejected
+    draft is appended to the conversation with the validator's error as the
+    repair instruction and the model is re-asked within the same activity
+    execution. Only when every attempt fails does the last error propagate;
+    once the activity retries are exhausted too, the execution is marked
+    failed: incomplete notes never reach the site.
+    """
+    messages: list[dict[str, str]] = [
+        {
+            "role": "system",
+            "content": (
+                "You are the patch-notes writer for Dreadnought Revival. "
+                "You answer with strict JSON only, never markdown."
+            ),
+        },
+        {
+            "role": "user",
+            "content": notes_format.build_prompt(date, notes_lines, subjects),
+        },
+    ]
+    last_error: Exception | None = None
+    for _attempt in range(attempts):
+        response = await complete(model=MODEL, messages=messages, temperature=0.2)
+        content = response.choices[0].message.content
+        if isinstance(content, list):  # content chunks: join defensively
+            content = "".join(str(part) for part in content)
+        if not content or not content.strip():
+            last_error = RuntimeError("empty completion from patch-notes model")
+        else:
+            try:
+                # parse_llm_batch raises on malformed JSON, validate_block_coverage
+                # on a batch missing a section a block line names.
+                sections = notes_format.parse_llm_batch(content)
+                notes_format.validate_block_coverage(sections, notes_lines)
+                return content
+            except ValueError as error:
+                last_error = error
+        messages.append({"role": "assistant", "content": str(content)})
+        messages.append(
+            {"role": "user", "content": notes_format.build_repair_prompt(last_error)}
+        )
+    assert last_error is not None
+    raise last_error
 
 
 @workflows.activity(name="publish-patch-notes")
