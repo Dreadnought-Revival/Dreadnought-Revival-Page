@@ -564,6 +564,29 @@ def validate_block_coverage(
     )
 
 
+def build_repair_prompt(error: Exception) -> str:
+    """The follow-up user turn after the coverage gate rejected a draft.
+
+    The validator's message names exactly what was dropped (missing section(s)
+    or block line(s)); handing it back lets the model repair the batch instead
+    of repeating the same omission on an identical retry (2026-12-23's failed
+    run: all three activity retries dropped the same two "General:" lines
+    because every retry sent the same prompt).
+    """
+    return (
+        "Your previous draft was rejected by the automated coverage check and "
+        "was NOT published:\n\n"
+        f"{error}\n\n"
+        "Repair the draft so every change named in the commit block lines "
+        "reaches the batch: a line whose prefix names a section belongs in that "
+        'section, and when several lines describe the same cross-mode change, '
+        'one bullet under "All game modes" covers them all. Keep every other '
+        "rule from the original request. Answer with the full corrected batch "
+        "as strict JSON only, no markdown: "
+        '{"sections": [{"title": "...", "bullets": ["..."]}]}'
+    )
+
+
 def collapse_duplicate_bullets(
     sections: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:

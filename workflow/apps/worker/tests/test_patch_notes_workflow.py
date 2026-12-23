@@ -543,3 +543,76 @@ async def test_ignores_non_default_branch(temporal_env):
     )
     text = as_text(result, "feature-branch")
     assert text.startswith("ignored: 'refs/heads/feature-x'"), f"feature-branch text: {text!r}"
+
+
+def test_generate_repairs_a_rejected_draft_instead_of_repeating_it():
+    # 2026-12-23's failed run: the model dropped two "General:" lines and all
+    # three activity retries repeated the same drop, because every retry sent
+    # the identical prompt. The generation loop now appends the rejected draft
+    # plus the validator's error as a repair turn, so the next call fixes the
+    # batch instead of failing the whole push.
+    from worker.workflows.patch_notes import complete_batch_with_repair
+
+    notes_lines = [
+        "Team Elimination: The score shows the rounds each team has won.",
+        "General: Logging in no longer hangs now and then on the last step.",
+        "General: More matches can run at the same time, so queues are shorter at busy hours.",
+    ]
+    dropped = json.dumps(
+        {"sections": [{"title": "Team Elimination", "bullets": ["The score shows the rounds each team has won."]}]}
+    )
+    repaired = json.dumps(
+        {
+            "sections": [
+                {"title": "Team Elimination", "bullets": ["The score shows the rounds each team has won."]},
+                {
+                    "title": "General",
+                    "bullets": [
+                        "Logging in no longer hangs now and then on the last step.",
+                        "More matches run at the same time, so queues are shorter at busy hours.",
+                    ],
+                },
+            ]
+        }
+    )
+
+    class _Msg:
+        def __init__(self, content):
+            self.content = content
+
+    class _Choice:
+        def __init__(self, content):
+            self.message = _Msg(content)
+
+    class _Resp:
+        def __init__(self, content):
+            self.choices = [_Choice(content)]
+
+    seen = []
+    calls = {"n": 0}
+
+    async def fake_complete(model, messages, temperature):
+        seen.append([dict(m) for m in messages])
+        calls["n"] += 1
+        return _Resp(dropped if calls["n"] == 1 else repaired)
+
+    content = asyncio.run(
+        complete_batch_with_repair(fake_complete, date="2026-12-23", notes_lines=notes_lines, subjects=[])
+    )
+    sections = notes_format.parse_llm_batch(content)
+    notes_format.validate_block_coverage(sections, notes_lines)  # the repaired batch passes
+    assert calls["n"] == 2, "the second call should have repaired the draft"
+    second_call = seen[1]
+    assert any(m["role"] == "assistant" and m["content"] == dropped for m in second_call)
+    repair_turns = [m["content"] for m in second_call if m["role"] == "user"]
+    assert any("General" in t and "NOT published" in t for t in repair_turns), repair_turns
+
+    async def always_dropping_complete(model, messages, temperature):
+        return _Resp(dropped)
+
+    with pytest.raises(ValueError, match="General"):
+        asyncio.run(
+            complete_batch_with_repair(
+                always_dropping_complete, date="2026-12-23", notes_lines=notes_lines, subjects=[], attempts=3
+            )
+        )
