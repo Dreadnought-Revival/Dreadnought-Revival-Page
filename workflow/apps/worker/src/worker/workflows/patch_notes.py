@@ -1,4 +1,4 @@
-"""Patch-notes pipeline: a push to the server repo becomes a player-facing PR on the site.
+"""Patch-notes pipeline: a push to the server or launcher repo becomes a player-facing PR on the site.
 
 Unattended by design: a GitHub webhook trigger starts this workflow, so it runs
 under the deployment's service identity, not a user's. GitHub is therefore not
@@ -48,6 +48,12 @@ from worker.workflows import notes_format
 OWNER = "Dreadnought-Revival"
 PAGE_REPO = "Dreadnought-Revival-Page"
 SERVER_REPO = "Dreadnought-Revival-server"
+# 2026-12-23: launcher pushes are wired in too — the operator's launcher
+# updates never reached the notes while only the server repo was watched.
+# The same Mistral webhook URL and secret must also be registered on the
+# launcher repo (push events only) for its pushes to arrive here.
+LAUNCHER_REPO = "Dreadnought-Revival-Launcher"
+WATCHED_REPOS = (SERVER_REPO, LAUNCHER_REPO)
 NOTES_PATH = "data/patch-notes.json"
 MODEL = "mistral-medium-latest"
 
@@ -303,8 +309,9 @@ async def finalize_patch_notes(
     name="revival-patch-notes",
     workflow_display_name="Revival patch notes",
     workflow_description=(
-        "Turn a push to Dreadnought-Revival-server into a pull request of "
-        "player-facing patch notes on the Dreadnought-Revival-Page site, "
+        "Turn a push to Dreadnought-Revival-server or "
+        "Dreadnought-Revival-Launcher into a pull request of player-facing "
+        "patch notes on the Dreadnought-Revival-Page site, "
         "auto-merged once its CI is green (branch deleted after merge)."
     ),
 )
@@ -317,8 +324,8 @@ class PatchNotesWorkflow:
 
         push = event.body or {}
         repo = notes_format.repo_name(push)
-        if repo != SERVER_REPO:
-            return f"ignored: repo={repo!r} is not {SERVER_REPO}"
+        if repo not in WATCHED_REPOS:
+            return f"ignored: repo={repo!r} is not one of {WATCHED_REPOS}"
 
         default_ref = notes_format.default_branch_ref(push)
         ref = notes_format.push_ref(push)
@@ -388,7 +395,7 @@ class PatchNotesWorkflow:
 
         branch = f"vibe/patch-notes-{date}-{commits[0]['sha'][:7] or 'latest'}"
         title = f"Patch notes {date}: {len(commits)} commit(s)"
-        body = notes_format.build_pr_body(date, commits)
+        body = notes_format.build_pr_body(date, commits, repo)
 
         pr_url = await publish_patch_notes(
             branch=branch, content=content, title=title, body=body, date=date
