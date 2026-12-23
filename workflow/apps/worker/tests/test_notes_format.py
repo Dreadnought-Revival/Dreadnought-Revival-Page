@@ -553,9 +553,10 @@ class TestMergeBatch:
 
 
 def test_pr_body_lists_commits():
-    body = nf.build_pr_body("2026-11-05", [{"sha": "abc1234", "subject": "add map"}])
+    body = nf.build_pr_body("2026-11-05", [{"sha": "abc1234", "subject": "add map"}], "Dreadnought-Revival-server")
     assert "`abc1234` add map" in body
     assert "2026-11-05" in body
+    assert "pushed to Dreadnought-Revival-server" in body
     assert "revival-patch-notes" in body
     # the body must tell the reviewer what happens to the PR
     assert "squash-merges this PR automatically" in body

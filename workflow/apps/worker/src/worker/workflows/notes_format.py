@@ -734,10 +734,10 @@ def bullet_count(sections: list[dict[str, Any]]) -> int:
     return sum(len(s.get("bullets") or []) for s in sections if isinstance(s, dict))
 
 
-def build_pr_body(date: str, commits: list[dict[str, str]]) -> str:
+def build_pr_body(date: str, commits: list[dict[str, str]], repo: str) -> str:
     lines = [
         f"Player-facing patch notes for **{date}**, generated from {len(commits)} commit(s) "
-        "pushed to Dreadnought-Revival-server.",
+        f"pushed to {repo}.",
         "",
         "Source commits:",
         "",

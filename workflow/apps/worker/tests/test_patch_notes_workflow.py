@@ -521,7 +521,7 @@ async def test_ignores_non_push_events(temporal_env):
 
 async def test_ignores_other_repos(temporal_env):
     event = push_event()
-    event["body"]["repository"]["name"] = "Dreadnought-Revival-Launcher"
+    event["body"]["repository"]["name"] = "Dreadnought-Revival-Page"  # foreign repo: the launcher is watched now
     result = await _run(
         temporal_env,
         event,
@@ -616,3 +616,33 @@ def test_generate_repairs_a_rejected_draft_instead_of_repeating_it():
                 always_dropping_complete, date="2026-12-23", notes_lines=notes_lines, subjects=[], attempts=3
             )
         )
+
+
+async def test_launcher_push_is_accepted(temporal_env):
+    # 2026-12-23 wiring: launcher pushes used to be ignored (only the server
+    # repo was watched), so the operator's launcher updates never reached the
+    # notes. A launcher push now runs the same pipeline; its "Launcher:" block
+    # lines land in the Launcher section.
+    _reset_fakes()
+    event = push_event(dry_run=True)
+    event["body"]["repository"]["name"] = "Dreadnought-Revival-Launcher"
+    event["body"]["commits"] = [
+        {
+            "id": "3daadc50ff",
+            "message": (
+                "launcher: offline mode\n\n"
+                "Patch notes:\n"
+                "- Launcher: New \"Play offline\": play with bots on your own PC when the server is down.\n"
+            ),
+        },
+    ]
+    result = await _run(
+        temporal_env,
+        event,
+        [fake_fetch_patch_notes, dashless_generate_note_batch, fake_publish_patch_notes],
+        "test-revival-patch-notes-launcher",
+    )
+    text = as_text(result, "launcher")
+    assert text.startswith("dry run:"), f"launcher text: {text!r}"
+    assert "1 section(s)" in text and "1 bullet(s)" in text, f"launcher text: {text!r}"
+    assert not hasattr(fake_publish_patch_notes, "captured")
