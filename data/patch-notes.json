@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T21:45:37.373610+00:00",
+  "generated_at": "2026-12-23T22:39:46.577106+00:00",
   "notes": [
     {
       "date": "2026-12-23",
@@ -65,7 +65,8 @@
             "Purchases of the unfinished ship parts and test items are refunded in GP. You keep the items.",
             "Module prices no longer show 0 after recovering from a stuck login.",
             "Hero ships now display their name, class picture, tier and maker instead of white boxes.",
-            "The Bundles tab now lists available bundles again."
+            "The Bundles tab now lists available bundles again.",
+            "The GP Packs tab now shows GP rewards from completed contracts (display only)."
           ]
         },
         {
