@@ -1,6 +1,89 @@
 {
-  "generated_at": "2026-12-22T20:20:19.503066+00:00",
+  "generated_at": "2026-12-23T08:42:05.130472+00:00",
   "notes": [
+    {
+      "date": "2026-12-23",
+      "sections": [
+        {
+          "title": "Conquest",
+          "bullets": [
+            "Destroyed ships now count for daily contracts."
+          ]
+        },
+        {
+          "title": "Onslaught",
+          "bullets": [
+            "The command ship is now named **Command Ship**.",
+            "Destroyed fighters now respawn after a few seconds instead of about 16."
+          ]
+        },
+        {
+          "title": "Havoc",
+          "bullets": [
+            "In very long runs, wave effects no longer persist after their wave and bought boosts keep working.",
+            "Clearing a wave now pays up to 500 points, more the faster you are."
+          ]
+        },
+        {
+          "title": "All game modes",
+          "bullets": [
+            "You are no longer sent into a match in the last moments of its countdown.",
+            "Joining a busy match should no longer send you back to the hangar."
+          ]
+        },
+        {
+          "title": "Daily contracts",
+          "bullets": [
+            "Custom games no longer count for daily contracts."
+          ]
+        },
+        {
+          "title": "Hangar",
+          "bullets": [
+            "Server messages are now shown in white to stand apart from players' chat.",
+            "Daily contract progress now updates after a match without a restart.",
+            "Players without Elite Status no longer see an Elite contract that could not make progress.",
+            "The Marauder now has its bridge again instead of a second hull.",
+            "A captain item you buy while trying it on now stays on.",
+            "Officer briefings you own now appear in the briefing selection on every eligible ship.",
+            "Career progress now updates after a match or a purchase without a restart."
+          ]
+        },
+        {
+          "title": "Market",
+          "bullets": [
+            "Credit packs now show how many credits you get, with a picture instead of loading dots.",
+            "The **Jerina** hero ship now has a picture.",
+            "Many cosmetics that showed file names now have proper names.",
+            "Bundles now include more of their original items.",
+            "Unfinished ship parts and developer test items are no longer sold. If you own them, you keep them.",
+            "If you bought a bundle before, you now receive the items that were missing from it.",
+            "Purchases of the unfinished ship parts and test items are refunded in GP. You keep the items."
+          ]
+        },
+        {
+          "title": "Tech tree",
+          "bullets": [
+            "A ship's briefing now unlocks when the game shows its module requirement as met."
+          ]
+        },
+        {
+          "title": "Social",
+          "bullets": [
+            "Queueing again right after a match no longer cancels the squad's search or leaves a squad mate behind.",
+            "A player who joins while the squad is searching stops the search, so you can queue again with everyone.",
+            "A squad no longer gets stuck searching after matchmaking was closed for an update."
+          ]
+        },
+        {
+          "title": "General",
+          "bullets": [
+            "The server is better protected against going down as a whole.",
+            "Fixed **Login failed** right after starting the game."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-22",
       "sections": [
