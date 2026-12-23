@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T21:21:03.302517+00:00",
+  "generated_at": "2026-12-23T21:37:22.321925+00:00",
   "notes": [
     {
       "date": "2026-12-23",
@@ -31,7 +31,8 @@
           "title": "All game modes",
           "bullets": [
             "You are no longer sent into a match in the last moments of its countdown.",
-            "Joining a busy match should no longer send you back to the hangar."
+            "Joining a busy match should no longer send you back to the hangar.",
+            "Battle servers now run at the game's original server update rate and need about half the processor power, so busy evenings should run smoother."
           ]
         },
         {
@@ -87,7 +88,8 @@
             "The server is better protected against going down as a whole.",
             "Fixed **Login failed** right after starting the game.",
             "More matches can run at the same time, so queues are shorter at busy hours.",
-            "Logging in no longer hangs on the last step."
+            "Logging in no longer hangs on the last step.",
+            "More matches can run at the same time, so fewer players have to wait for a free battle server."
           ]
         },
         {
