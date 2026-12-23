@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T21:37:22.321925+00:00",
+  "generated_at": "2026-12-23T21:45:37.373610+00:00",
   "notes": [
     {
       "date": "2026-12-23",
@@ -98,6 +98,15 @@
             "The score now shows the rounds each team has won instead of staying at 0:0.",
             "Round Time starts at 11:00 in every round and shows the time left.",
             "The end-of-round banner marks the ships that were destroyed."
+          ]
+        },
+        {
+          "title": "Launcher",
+          "bullets": [
+            "New **\"Play offline\"**: play with bots on your own PC when the server is down, on Windows and Linux.",
+            "The launcher downloads what it needs (about 17 MB) and can remove it again.",
+            "You can keep a copy of your hangar on your PC for offline play. Offline progress is not added to your account.",
+            "The sign-in page no longer has overlapping or cut-off text on Linux."
           ]
         }
       ]
