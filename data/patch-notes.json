@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T13:02:12.753810+00:00",
+  "generated_at": "2026-12-23T21:21:03.302517+00:00",
   "notes": [
     {
       "date": "2026-12-23",
@@ -14,14 +14,17 @@
           "title": "Onslaught",
           "bullets": [
             "The command ship is now named **Command Ship**.",
-            "Destroyed fighters now respawn after a few seconds instead of about 16."
+            "Destroyed fighters now respawn after a few seconds instead of about 16.",
+            "Assault ships no longer spawn on top of each other."
           ]
         },
         {
           "title": "Havoc",
           "bullets": [
             "In very long runs, wave effects no longer persist after their wave and bought boosts keep working.",
-            "Clearing a wave now pays up to 500 points, more the faster you are."
+            "Clearing a wave now pays up to 500 points, more the faster you are.",
+            "The empty white Announcement box no longer covers the screen.",
+            "Chat messages sent during a match now arrive when you return to the hangar."
           ]
         },
         {
@@ -59,7 +62,9 @@
             "Unfinished ship parts and developer test items are no longer sold. If you own them, you keep them.",
             "If you bought a bundle before, you now receive the items that were missing from it.",
             "Purchases of the unfinished ship parts and test items are refunded in GP. You keep the items.",
-            "Module prices no longer show 0 after recovering from a stuck login."
+            "Module prices no longer show 0 after recovering from a stuck login.",
+            "Hero ships now display their name, class picture, tier and maker instead of white boxes.",
+            "The Bundles tab now lists available bundles again."
           ]
         },
         {
@@ -80,7 +85,17 @@
           "title": "General",
           "bullets": [
             "The server is better protected against going down as a whole.",
-            "Fixed **Login failed** right after starting the game."
+            "Fixed **Login failed** right after starting the game.",
+            "More matches can run at the same time, so queues are shorter at busy hours.",
+            "Logging in no longer hangs on the last step."
+          ]
+        },
+        {
+          "title": "Team Elimination",
+          "bullets": [
+            "The score now shows the rounds each team has won instead of staying at 0:0.",
+            "Round Time starts at 11:00 in every round and shows the time left.",
+            "The end-of-round banner marks the ships that were destroyed."
           ]
         }
       ]
