@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T08:42:05.130472+00:00",
+  "generated_at": "2026-12-23T13:02:12.753810+00:00",
   "notes": [
     {
       "date": "2026-12-23",
@@ -58,7 +58,8 @@
             "Bundles now include more of their original items.",
             "Unfinished ship parts and developer test items are no longer sold. If you own them, you keep them.",
             "If you bought a bundle before, you now receive the items that were missing from it.",
-            "Purchases of the unfinished ship parts and test items are refunded in GP. You keep the items."
+            "Purchases of the unfinished ship parts and test items are refunded in GP. You keep the items.",
+            "Module prices no longer show 0 after recovering from a stuck login."
           ]
         },
         {
