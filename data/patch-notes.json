@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T22:39:46.577106+00:00",
+  "generated_at": "2026-12-24T08:24:40.093Z",
   "notes": [
     {
       "date": "2026-12-23",
@@ -107,7 +107,9 @@
             "New **\"Play offline\"**: play with bots on your own PC when the server is down, on Windows and Linux.",
             "The launcher downloads what it needs (about 17 MB) and can remove it again.",
             "You can keep a copy of your hangar on your PC for offline play. Offline progress is not added to your account.",
-            "The sign-in page no longer has overlapping or cut-off text on Linux."
+            "The sign-in page no longer has overlapping or cut-off text on Linux.",
+            "Before, certificate installation failures only said to choose Yes; the launcher should now show Windows' real error and next steps.",
+            "The certificate is also saved on your PC so you can add it by hand."
           ]
         }
       ]
