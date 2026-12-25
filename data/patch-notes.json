@@ -1,6 +1,17 @@
 {
-  "generated_at": "2026-12-24T08:24:40.093Z",
+  "generated_at": "2026-12-25T23:26:59.738961+00:00",
   "notes": [
+    {
+      "date": "2026-12-25",
+      "sections": [
+        {
+          "title": "All game modes",
+          "bullets": [
+            "Fixed an AI ship that could stay far outside the map for the whole match."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-23",
       "sections": [
