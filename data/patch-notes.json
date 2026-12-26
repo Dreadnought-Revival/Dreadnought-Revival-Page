@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T07:32:41.635453+00:00",
+  "generated_at": "2026-12-26T17:02:27.493821+00:00",
   "notes": [
     {
       "date": "2026-12-26",
@@ -7,13 +7,16 @@
         {
           "title": "All game modes",
           "bullets": [
-            "The rewards page now shows how much of your ship XP came from your performance."
+            "The rewards page now shows how much of your ship XP came from your performance.",
+            "Fixed rare errors that briefly interrupted the bots' cloak, focus fire and tactics checks"
           ]
         },
         {
           "title": "Hangar",
           "bullets": [
-            "Career goals can be claimed as soon as you reach their target."
+            "Career goals can be claimed as soon as you reach their target.",
+            "Free XP from a claimed career goal now shows immediately instead of after signing in again",
+            "A wrong free XP amount now corrects itself after your next research"
           ]
         }
       ]
