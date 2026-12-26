@@ -1,6 +1,23 @@
 {
-  "generated_at": "2026-12-25T23:26:59.738961+00:00",
+  "generated_at": "2026-12-26T07:32:41.635453+00:00",
   "notes": [
+    {
+      "date": "2026-12-26",
+      "sections": [
+        {
+          "title": "All game modes",
+          "bullets": [
+            "The rewards page now shows how much of your ship XP came from your performance."
+          ]
+        },
+        {
+          "title": "Hangar",
+          "bullets": [
+            "Career goals can be claimed as soon as you reach their target."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-25",
       "sections": [
