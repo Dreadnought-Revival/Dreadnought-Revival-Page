@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T17:02:27.493821+00:00",
+  "generated_at": "2026-12-26T22:10:47.950909+00:00",
   "notes": [
     {
       "date": "2026-12-26",
@@ -8,7 +8,9 @@
           "title": "All game modes",
           "bullets": [
             "The rewards page now shows how much of your ship XP came from your performance.",
-            "Fixed rare errors that briefly interrupted the bots' cloak, focus fire and tactics checks"
+            "Fixed rare errors that briefly interrupted the bots' cloak, focus fire and tactics checks",
+            "Players are no longer sent into a match before ship selection works.",
+            "A group too big for open places no longer holds up the queue."
           ]
         },
         {
@@ -16,7 +18,22 @@
           "bullets": [
             "Career goals can be claimed as soon as you reach their target.",
             "Free XP from a claimed career goal now shows immediately instead of after signing in again",
-            "A wrong free XP amount now corrects itself after your next research"
+            "A wrong free XP amount now corrects itself after your next research",
+            "A ship no longer loses its weapon or module by itself; empty slots are filled with the standard one."
+          ]
+        },
+        {
+          "title": "Market",
+          "bullets": [
+            "**Rise of Troy** and **XA-5 Tironis** now show their correct names.",
+            "Six hero ships now have their original descriptions."
+          ]
+        },
+        {
+          "title": "Social",
+          "bullets": [
+            "A player who closes or restarts the game no longer stays stuck in your squad.",
+            "Type /pool <name> to queue as a group of up to 16 for the same match, split at random over both teams."
           ]
         }
       ]
