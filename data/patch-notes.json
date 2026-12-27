@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T22:14:49.764967+00:00",
+  "generated_at": "2026-12-27T22:26:33.248501+00:00",
   "notes": [
     {
       "date": "2026-12-27",
@@ -13,7 +13,21 @@
         {
           "title": "All game modes",
           "bullets": [
-            "Missile Repeater missiles release their small missiles again when an enemy is in range, instead of disappearing at the split."
+            "Missile Repeater missiles release their small missiles again when an enemy is in range, instead of disappearing at the split.",
+            "The map stays loaded until your own end-of-match screen has started."
+          ]
+        },
+        {
+          "title": "Launcher",
+          "bullets": [
+            "A refused sign-in or password reset now says what is wrong instead of an HTTP error.",
+            "Many players signing in at the same time no longer block each other."
+          ]
+        },
+        {
+          "title": "Market",
+          "bullets": [
+            "On slow connections the market should no longer stay at price 0 after a failed download."
           ]
         }
       ]
