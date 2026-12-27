@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T06:37:55.369799+00:00",
+  "generated_at": "2026-12-27T22:14:49.764967+00:00",
   "notes": [
     {
       "date": "2026-12-27",
@@ -8,6 +8,12 @@
           "title": "General",
           "bullets": [
             "New players now start with 250,000 GP."
+          ]
+        },
+        {
+          "title": "All game modes",
+          "bullets": [
+            "Missile Repeater missiles release their small missiles again when an enemy is in range, instead of disappearing at the split."
           ]
         }
       ]
