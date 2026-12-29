@@ -1,6 +1,17 @@
 {
-  "generated_at": "2026-12-29T09:00:04.192Z",
+  "generated_at": "2026-12-29T23:18:16.719300+00:00",
   "notes": [
+    {
+      "date": "2026-12-29",
+      "sections": [
+        {
+          "title": "All game modes",
+          "bullets": [
+            "Match servers now update 35 times a second for slightly smoother matches."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-28",
       "sections": [
