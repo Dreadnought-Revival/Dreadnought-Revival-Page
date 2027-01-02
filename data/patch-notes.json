@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T09:28:13.015651+00:00",
+  "generated_at": "2027-01-02T16:10:15.413277+00:00",
   "notes": [
     {
       "date": "2027-01-02",
@@ -8,7 +8,14 @@
           "title": "All game modes",
           "bullets": [
             "The rewards screen after a match no longer stays empty when the server answers slowly.",
-            "The game no longer stutters while match results are saved."
+            "The game no longer stutters while match results are saved.",
+            "Published balance changes now apply in every match."
+          ]
+        },
+        {
+          "title": "Market",
+          "bullets": [
+            "New accounts start with 50,000 GP."
           ]
         }
       ]
